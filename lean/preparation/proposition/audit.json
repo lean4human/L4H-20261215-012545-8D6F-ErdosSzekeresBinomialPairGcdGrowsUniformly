@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "j 等于半行端点时仍取该下标处的系数。原刊的 i=1 反例家族由下标条件排除。",
+      "clause": "binomial-gcd",
+      "conclusion": "原刊陈列式左边的最大公约数就是 Lean 第 6 行中被比较的自然数。",
+      "definitions": "Nat.choose n i 和 Nat.choose n j 是同行的两个二项式系数，Nat.gcd 取二者的最大公约数。",
+      "dependencies": "冻结稿第 5–8 行的显示公式逐字取自原稿，与第 6 行的 Nat.choose 和 Nat.gcd 表达式对应。",
+      "hypotheses": "第 5 行的半行限制保证 i 与 j 都在该行的系数范围内，且对应两个不同下标。",
+      "nonvacuity": "例如 n=6、i=2、j=3 时两个系数分别为 15 和 20，目标比较的最大公约数为 5。",
+      "quantifiers": "两个系数使用同一个量化行号 n，分别取同一合格下标对中的 i 与 j。",
+      "scope_and_credit": "数学对象来自 Erdős 与 Szekeres 第 97 页式（3）后的陈列式，区别于相邻段落的最大共同素因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B=0 自动满足。任何实数下界或严格下界都可由一个更大的整数下界覆盖。",
+      "clause": "uniform-quantifiers",
+      "conclusion": "原刊的 h 可产生每个 B 的门槛，反向用各行最小 gcd 构造 h 并验证其趋于无穷。",
+      "definitions": "B 是任取的自然数下界，N 是针对 B 选取的行号门槛，h 是原刊中趋于无穷的整行下界。",
+      "dependencies": "对应冻结稿第 9、17、39、43 行和 Lean 第 4 行。数学转换只使用趋于无穷的定义与有限最小值。",
+      "hypotheses": "同一个 N 适用于该 B 的所有 n≥N 及每行所有符合半行范围的下标。",
+      "nonvacuity": "每个 N 后有任意大的 n 且这些行均有合格下标，门槛之后仍有实际比较。",
+      "quantifiers": "第 4 行先全称量化 B，再存在量化 N，随后同时全称量化 n、i、j。",
+      "scope_and_credit": "作者在印刷第 97 页以一个只依赖 n 的 h(n) 写出一致性，冻结稿将其展开为门槛量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 时，只要该行有合格下标便包含在要求中。小行的空下标集不影响极限。",
+      "clause": "row-threshold",
+      "conclusion": "达到或越过 N 的每一个合格实例都必须满足同一个 gcd 下界 B。",
+      "definitions": "N 和 n 是自然数行号，Lean 的 N ≤ n 是稿件里 n≥N 的同向写法。",
+      "dependencies": "冻结稿第 9、39 行的两语行内式由 KaTeX 渲染为 n≥N，对应 Target.lean 第 5 行。",
+      "hypotheses": "第 5 行把达到门槛与三个下标条件一并作为得到下界的前提。",
+      "nonvacuity": "可取任意 n≥max(N,6) 并选 i=2、j=3，因而门槛后始终存在合格实例。",
+      "quantifiers": "门槛 N 处在全称量化 n 之前，因而适用于所有充足大的行和其中所有合格下标。",
+      "scope_and_credit": "该前提展开的是第 97 页式（3）后原刊随 n 增长的要求，原文的增长变量是行号 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=7 的 j=3 合格、j=4 越界，n=6 的 j=3 取等。i=1 排除，匹配 gcd 恒为二的家族。",
+      "clause": "admissible-half-row",
+      "conclusion": "对于范围内的全部下标均检查 gcd 下界，包括 i=2、i=3 和处于半行最右端的 j。",
+      "definitions": "Lean 的 n / 2 在自然数上向下取整，对整数 j 的 j≤n/2 条件与原刊半行边界等价。",
+      "dependencies": "原刊第 97 页式（3）后陈列式、冻结稿第 17 和 43 行、Target.lean 第 5 行给出同一范围。",
+      "hypotheses": "三项依次为 2≤i、i<j 和 j≤⌊n/2⌋，保留严格的下标顺序及两端的非严格边界。",
+      "nonvacuity": "每个 n≥6 都包含 (2,3)，因此半行和严格顺序没有消去足够大的行。",
+      "quantifiers": "第 4–5 行对自然数 i、j 全称量化，按蕴含式中的半行条件判定每个合格实例。",
+      "scope_and_credit": "原刊的 i≥4 限定出现在第 98 页讨论式（5）时。本候选采用第 97 页 gcd 猜想的 i≥2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单次比较容许 G=B。对任给的整数下界取更大的 B 则也得到严格超过该界的最终性质。",
+      "clause": "gcd-lower-bound",
+      "conclusion": "中文稿第 39 行的“至少为”与第 6 行的 B≤G 完全相符。对所有 B 最终成立就是一致趋于无穷。",
+      "definitions": "第 6 行的 B≤G 是自然数的非严格下界，G 为两个指定二项式系数的最大公约数。",
+      "dependencies": "式（3）本身只提供二项式比值及其与 2^i 的比较。冻结命题直接表达随 n 增长的猜想。",
+      "hypotheses": "结论以前置行号门槛和全部半行不等式为条件，不附加 j²<n 或额外素因子阈值。",
+      "nonvacuity": "例如 G(6,2,3)=5，显示 B=5 的比较可以取等。选择不同 B 会对更晚行施加真正的增长要求。",
+      "quantifiers": "在每个任给的 B 和为它选定的 N 下，结论适用于每个满足前提的 n、i、j。",
+      "scope_and_credit": "第 97 页的猜想由 Erdős 与 Szekeres 提出。Palomar 的 Paul Lee 声明覆盖 j²<n 内的式（4）素因子阈值。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c982d520ab31e4fc37fc9cea8409e0a8514fa0f1914b8feb9caad2906e063f3a",
+  "repository": "lean4human/L4H-20261215-012545-8D6F-ErdosSzekeresBinomialPairGcdGrowsUniformly",
+  "reviewer_operation": "site-review-B2ATfPWo_CSfJzojkcAw3qy3AiPhmvmoKx5kfAoaA_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 97 页式（3）后，作者在指出 i>1 时 gcd>2^i 后，转而寻找随 n 趋于无穷的 h(n)，陈列式直接给出 2≤i<j≤n/2。若有此 h，则对各自然数 B 可选 N，使 n≥N 时 h(n)≥B，于是所有合格 gcd≥B。反过来，n≥6 的合格集合有限且包含 (2,3)，可取 h(n) 为该行最小 gcd，n<6 可置零。Lean 的阈值性质使 h(n) 趋于无穷。其否定等价于存在固定自然数 B，对任意 N 都能找到 n≥N 和合格的一对使 gcd<B，也直接回答原问。第 97 页式（4）的非严格素因子阈值、第 98 页式（5）在 i≥4 的有限例外预期和 Palomar 的 j²<n 声明的各自范围均已对照。冻结稿第 5–17、35–43 行与 Target.lean 第 3–7 行对应。",
+  "source_digest": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3",
+  "target_id": "proposition"
+}
