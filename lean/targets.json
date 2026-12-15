@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012545-8D6F-ErdosSzekeresBinomialPairGcdGrowsUniformly",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e",
+      "source": {
+        "revision": "bb5dbd1e71204c9159df47e0c41dd713a880208d",
+        "path": "README.md",
+        "sha256": "513d263050272bd0dc5245e951008f1e52996279a4dd9a720c14790dc196973f",
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 97, the paragraph immediately after equation (3), on a lower bound tending to infinity.",
+        "prior_credit": "Erdős and Szekeres proved the lower bound in equation (3) and proposed a bound tending to infinity in the next paragraph. They gave a family with smaller lower index one and gcd equal to two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the greatest common divisor\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$\ntend to infinity as $n\\to\\infty$, uniformly over all admissible pairs $(i,j)$? Equivalently, for every natural number $B$, is there a natural number $N$ such that the gcd is at least $B$ whenever $n\\ge N$ and the indices are admissible?",
+          "title": "Erdős–Szekeres conjecture on uniform growth of the gcd of two binomial coefficients",
+          "value": "It fixes a single threshold for all pairs in a row and asks how large their least gcd becomes when the row index grows."
+        },
+        "zh": {
+          "statement": "当 $n\\to\\infty$ 时，\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$\n是否对所有符合条件的下标对 $(i,j)$ 一致趋于无穷？等价地，对每个自然数 $B$，是否存在自然数 $N$，使得只要 $n\\ge N$ 且下标符合条件，上述最大公约数就至少为 $B$？",
+          "title": "Erdős–Szekeres 关于同行两个二项式系数最大公约数一致趋于无穷的猜想",
+          "value": "把同一门槛后的下界统一用于每一行的全部合格下标对，明确询问的是这些最大公约数的最小值是否随行号趋于无穷。"
+        }
+      }
+    }
+  }
 }
