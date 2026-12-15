@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the greatest common divisor\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+      "id": "binomial-gcd",
+      "lean_fragment": "Nat.gcd (Nat.choose n i) (Nat.choose n j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every natural number $B$, is there a natural number $N$",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "∀ B : ℕ, ∃ N : ℕ, ∀ n i j : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whenever $n\\ge N$ and the indices are admissible",
+      "id": "row-threshold",
+      "lean_fragment": "N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,i,j$ be natural numbers with $2\\le i<j\\le n/2$. The threshold may depend on $B$ and is shared by all admissible pairs of indices.",
+      "id": "admissible-half-row",
+      "lean_fragment": "2 ≤ i → i < j → j ≤ n / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "上述最大公约数就至少为 $B$",
+      "id": "gcd-lower-bound",
+      "lean_fragment": "B ≤ Nat.gcd (Nat.choose n i) (Nat.choose n j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture as an explicit natural-number threshold shared by all admissible pairs in every sufficiently large row, with natural division implementing the inclusive half-row endpoint.",
+      "credit": "Paul Erdős and George Szekeres stated the conjecture immediately after equation (3) on printed page 97 of their 1978 paper. They proved the bound in equation (3) and exhibited the gcd-two family with smaller lower index one.",
+      "motivation": "Equation (3) gives a bound in terms of the smaller lower index. The next paragraph asks whether the row number itself forces the least gcd of two admissible coefficients to grow without bound, even when the smaller index stays fixed.",
+      "statement": "Does the greatest common divisor\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$\ntend to infinity as $n\\to\\infty$, uniformly over all admissible pairs $(i,j)$? Equivalently, for every natural number $B$, is there a natural number $N$ such that the gcd is at least $B$ whenever $n\\ge N$ and the indices are admissible?",
+      "title": "Erdős–Szekeres conjecture on uniform growth of the gcd of two binomial coefficients"
+    },
+    "zh": {
+      "contribution": "冻结命题将一致性写成显式的自然数门槛，使每个下界在门槛后的所有行和所有合格下标对上同时成立，并用自然数除法表达含边界的半行。",
+      "credit": "Paul Erdős 和 George Szekeres 在 1978 年论文印刷第 97 页式（3）后的段落提出这一猜想，并给出式（3）的下界及较小下标为一、最大公约数恒为二的家族。",
+      "motivation": "式（3）的下界取决于较小的下标。紧接着的段落追问，即使较小下标保持固定，同行所有合格下标对中最小的最大公约数是否也会随行号趋于无穷。",
+      "statement": "当 $n\\to\\infty$ 时，\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$\n是否对所有符合条件的下标对 $(i,j)$ 一致趋于无穷？等价地，对每个自然数 $B$，是否存在自然数 $N$，使得只要 $n\\ge N$ 且下标符合条件，上述最大公约数就至少为 $B$？",
+      "title": "Erdős–Szekeres 关于同行两个二项式系数最大公约数一致趋于无穷的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012545-8D6F-ErdosSzekeresBinomialPairGcdGrowsUniformly",
+  "review_scope": {
+    "boundary_cases": "i=2 和 j=⌊n/2⌋ 均允许，i=j 和 i=1 排除。n=6 时 (2,3) 合格，n=7 时 (2,3) 合格而 (2,4) 越过半行。B=0 自然成立。",
+    "correspondence": {
+      "conclusion": "Target.lean 第 6 行要求在上述每个合格实例中 G≥B，允许恰好达到所给下界。",
+      "correspondence": "从任意趋于无穷的 h 取各 B 的最终门槛可得 Lean 目标。从 Lean 目标取 n≥6 每行的最小 gcd，并在 n<6 定义 h(n)=0，即得到原文的函数。取更大的整数界将实数界或严格比较转成该目标。",
+      "definitions": "G 是同行两个二项式系数的自然数最大公约数。Target.lean 第 6 行使用两个 Nat.choose 和 Nat.gcd，分别对应系数和最大公约数。",
+      "hypotheses": "Target.lean 第 4–5 行使用自然数 B、N、n、i、j，先取 B 再选 N。应用时要求 N≤n、2≤i、i<j、j≤⌊n/2⌋。",
+      "reviewer": "site-review-B2ATfPWo_CSfJzojkcAw3qy3AiPhmvmoKx5kfAoaA_4",
+      "scope": "审核对象为式（3）后的完整 gcd 增长命题。第 97 页式（4）与第 98 页讨论的式（5）提供相邻问题范围对照。",
+      "source_statement": "原刊第 97 页式（3）后写有一个随 n 趋于无穷的 h(n)，并以 G≥h(n) 约束全部 2≤i<j≤n/2 的下标对。冻结稿第 5–17、35–43 行逐项转述这一请求。"
+    },
+    "dependencies": "冻结声明直接使用 Mathlib 所提供的 Nat.choose、Nat.gcd 和自然数除法。逐字核对冻结源码与摘要，并比较外部结果的命题范围。审查限于静态来源对应及 KaTeX 输出。",
+    "domains": "所有变元取自然数。因为 j 是整数，j≤n/2 的原刊有理不等式与 Lean 的 j≤⌊n/2⌋ 等价。",
+    "nonvacuity": "n≥6 时总可选 (2,3)。对任意有限阈值，任意更大的 n 仍有合格对，因此每个正下界都约束无限多行。",
+    "preparer": "site-publication-4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
+    "reviewer": "site-review-B2ATfPWo_CSfJzojkcAw3qy3AiPhmvmoKx5kfAoaA_4",
+    "source_sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3",
+    "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "George Szekeres"
+    ],
+    "locator": "Printed p. 97, the paragraph immediately after equation (3), on a lower bound tending to infinity.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Szekeres proved the lower bound in equation (3) and proposed a bound tending to infinity in the next paragraph. They gave a family with smaller lower index one and gcd equal to two.",
+    "revision": "4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
+    "sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3"
+  },
+  "source_digest": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3",
+  "sources": {
+    "README.md": {
+      "sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ B : ℕ, ∃ N : ℕ, ∀ n i j : ℕ,\n  N ≤ n → 2 ≤ i → i < j → j ≤ n / 2 →\n    B ≤ Nat.gcd (Nat.choose n i) (Nat.choose n j)\n)\n",
+    "state": "preparing",
+    "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e"
+  },
+  "target_id": "proposition"
+}
