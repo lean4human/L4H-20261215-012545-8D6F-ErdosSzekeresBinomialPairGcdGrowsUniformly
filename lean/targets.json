@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e",
-      "source": {
-        "revision": "4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
-        "path": "README.md",
-        "sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3",
-        "authors": [
-          "Paul Erdős",
-          "George Szekeres"
-        ],
-        "locator": "Printed p. 97, the paragraph immediately after equation (3), on a lower bound tending to infinity.",
-        "prior_credit": "Erdős and Szekeres proved the lower bound in equation (3) and proposed a bound tending to infinity in the next paragraph. They gave a family with smaller lower index one and gcd equal to two."
-      },
       "reading": {
         "en": {
           "statement": "Does the greatest common divisor\n$$\n\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$\ntend to infinity as $n\\to\\infty$, uniformly over all admissible pairs $(i,j)$? Equivalently, for every natural number $B$, is there a natural number $N$ such that the gcd is at least $B$ whenever $n\\ge N$ and the indices are admissible?",
@@ -36,7 +23,44 @@
           "title": "Erdős–Szekeres 关于同行两个二项式系数最大公约数一致趋于无穷的猜想",
           "value": "把同一门槛后的下界统一用于每一行的全部合格下标对，明确询问的是这些最大公约数的最小值是否随行号趋于无穷。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "i=2 和 j=⌊n/2⌋ 均允许，i=j 和 i=1 排除。n=6 时 (2,3) 合格，n=7 时 (2,3) 合格而 (2,4) 越过半行。B=0 自然成立。",
+        "correspondence": {
+          "conclusion": "Target.lean 第 6 行要求在上述每个合格实例中 G≥B，允许恰好达到所给下界。",
+          "correspondence": "从任意趋于无穷的 h 取各 B 的最终门槛可得 Lean 目标。从 Lean 目标取 n≥6 每行的最小 gcd，并在 n<6 定义 h(n)=0，即得到原文的函数。取更大的整数界将实数界或严格比较转成该目标。",
+          "definitions": "G 是同行两个二项式系数的自然数最大公约数。Target.lean 第 6 行使用两个 Nat.choose 和 Nat.gcd，分别对应系数和最大公约数。",
+          "hypotheses": "Target.lean 第 4–5 行使用自然数 B、N、n、i、j，先取 B 再选 N。应用时要求 N≤n、2≤i、i<j、j≤⌊n/2⌋。",
+          "reviewer": "site-review-B2ATfPWo_CSfJzojkcAw3qy3AiPhmvmoKx5kfAoaA_4",
+          "scope": "审核对象为式（3）后的完整 gcd 增长命题。第 97 页式（4）与第 98 页讨论的式（5）提供相邻问题范围对照。",
+          "source_statement": "原刊第 97 页式（3）后写有一个随 n 趋于无穷的 h(n)，并以 G≥h(n) 约束全部 2≤i<j≤n/2 的下标对。冻结稿第 5–17、35–43 行逐项转述这一请求。"
+        },
+        "dependencies": "冻结声明直接使用 Mathlib 所提供的 Nat.choose、Nat.gcd 和自然数除法。逐字核对冻结源码与摘要，并比较外部结果的命题范围。审查限于静态来源对应及 KaTeX 输出。",
+        "domains": "所有变元取自然数。因为 j 是整数，j≤n/2 的原刊有理不等式与 Lean 的 j≤⌊n/2⌋ 等价。",
+        "evidence": {
+          "audit_sha256": "ecec7c7b1ad5479153e6dff754a7f641b856ee4b151395581d6693a52477eb27",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c982d520ab31e4fc37fc9cea8409e0a8514fa0f1914b8feb9caad2906e063f3a"
+        },
+        "nonvacuity": "n≥6 时总可选 (2,3)。对任意有限阈值，任意更大的 n 仍有合格对，因此每个正下界都约束无限多行。",
+        "preparer": "site-publication-4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
+        "reviewer": "site-review-B2ATfPWo_CSfJzojkcAw3qy3AiPhmvmoKx5kfAoaA_4",
+        "source_sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3",
+        "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 97, the paragraph immediately after equation (3), on a lower bound tending to infinity.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Szekeres proved the lower bound in equation (3) and proposed a bound tending to infinity in the next paragraph. They gave a family with smaller lower index one and gcd equal to two.",
+        "revision": "4fe15d160cfea2ae62eeaf238a4d7e7737bce64a",
+        "sha256": "f153aa029f05ba3e58e3416c4306070efdb3e0fb6bc2c8323b2fe4a01877b0b3"
+      },
+      "state": "ready",
+      "target_digest": "7c8a5d5034a98a997dc97281c630b2d57f51e756fbe3a6889104a4ee1b09675e"
     }
   }
 }
